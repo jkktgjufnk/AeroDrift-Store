@@ -214,7 +214,9 @@
     persistState();
   });
   document.getElementById('checkoutBtn').addEventListener('click', () => {
-    showToast('Storefront ready — connect a payment provider for live checkout.');
+    document.dispatchEvent(new CustomEvent('aerodrift:checkout', {
+      detail: { variant: variants[activeVariant].name, size: selectedSize, quantity }
+    }));
   });
 
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

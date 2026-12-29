@@ -79,7 +79,10 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid
 .product-orbit { position:absolute; z-index:2; left:20%; top:18%; width:51%; height:54%; border:1px solid rgba(255,124,128,.18); border-radius:50%; transform:rotate(-17deg) scaleY(.35); box-shadow:0 0 30px rgba(238,62,70,.08),inset 0 0 25px rgba(255,75,83,.035); animation:orbitPulse 8s ease-in-out infinite; }
 .product-orbit::after { content:""; position:absolute; left:17%; top:12%; width:6px; height:6px; border-radius:50%; background:#ff8c91; box-shadow:0 0 14px #ff505a; }
 .orbit-two { left:27%; top:25%; width:39%; height:42%; opacity:.7; animation-direction:reverse; animation-duration:11s; }
-.product-wrap { position:absolute; z-index:5; left:14%; top:17%; width:62%; height:61%; max-width:840px; display:grid; place-items:center; transform-style:preserve-3d; transition:transform .35s ease,opacity .5s ease,filter .5s ease; }
+.product-wrap { position:absolute; z-index:5; left:14%; top:17%; width:62%; height:61%; max-width:840px; display:grid; place-items:center; transform-style:preserve-3d; transform-origin:50% 55%; touch-action:pan-y; cursor:grab; user-select:none; transition:transform .36s cubic-bezier(.2,.8,.2,1),opacity .5s ease,filter .5s ease; }
+.product-wrap.is-touching { cursor:grabbing; transition:transform .08s linear; }
+.product-wrap.is-touching .sneaker { animation-play-state:paused; filter:drop-shadow(0 44px 28px rgba(0,0,0,.68)) drop-shadow(0 0 28px rgba(255,37,48,.24)) saturate(1.1) contrast(1.04); }
+.stage { perspective:1200px; }
 .sneaker { position:relative; display:block; width:111%; height:111%; max-width:none; object-fit:contain; overflow:visible; transform:rotate(-5deg); transform-origin:50% 58%; filter:drop-shadow(0 38px 25px rgba(0,0,0,.62)) drop-shadow(0 0 20px rgba(255,37,48,.13)) saturate(1.08) contrast(1.03); animation:shoeFloat 5.5s ease-in-out infinite; user-select:none; pointer-events:none; }
 .sneaker.changing { opacity:.16; filter:blur(5px); }
 .product-shadow { position:absolute; width:73%; height:13%; left:13%; bottom:6%; border-radius:50%; background:rgba(0,0,0,.7); filter:blur(25px); animation:shadowFloat 5.5s ease-in-out infinite; }

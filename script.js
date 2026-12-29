@@ -141,6 +141,7 @@
     cartBackdrop.classList.remove('open');
     cartBackdrop.setAttribute('aria-hidden', 'true');
   }
+  document.querySelector('[data-open-cart]')?.addEventListener('click', openCart);
   document.querySelector('[data-close-cart]').addEventListener('click', closeCart);
   cartBackdrop.addEventListener('click', event => {
     if (event.target === cartBackdrop) closeCart();

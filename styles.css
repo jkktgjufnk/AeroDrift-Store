@@ -105,7 +105,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid
 .carousel-arrow:hover { transform:scale(1.08); background:#fff; }
 .carousel-arrow svg { width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 .swatch { position:relative; display:block; width:44px; height:44px; padding:0; border:1.5px solid rgba(255,255,255,.42); border-radius:50%; background:var(--swatch); box-shadow:inset 0 0 0 3px rgba(255,255,255,.75),0 4px 13px rgba(0,0,0,.28); cursor:pointer; transition:transform .22s ease,width .22s ease,height .22s ease,border-color .22s ease; }
-.swatch-shoe { position:absolute; inset:4px; display:block; border-radius:50%; background:url("assets/shoe.webp") center / 190% auto no-repeat; filter:var(--thumb-filter,none); }
+.swatch-shoe { position:absolute; inset:4px; display:block; border-radius:50%; background:linear-gradient(145deg,rgba(255,255,255,.28),transparent 58%),var(--swatch); }
 .swatch.selected { width:51px; height:51px; border:2px solid #fff; box-shadow:0 0 0 3px rgba(240,45,54,.5),0 7px 19px rgba(0,0,0,.38); transform:translateY(-3px); }
 .swatch.selected::after { content:""; position:absolute; left:50%; bottom:-7px; width:5px; height:5px; border-radius:50%; background:#ff5a61; transform:translateX(-50%); }
 .swatch:focus-visible { outline:2px solid #fff; outline-offset:4px; }
@@ -322,4 +322,12 @@ body.is-before .color-carousel { opacity:.45; }
 }
 @media (prefers-reduced-motion: reduce) {
   .product-wrap, .sneaker, .swatch, .feature-row, .add-to-bag { transition: none !important; animation: none !important; }
+}
+
+/* The swatches select the display palette; the physical shoe image stays true to its real finish. */
+.color-carousel { padding-top:16px; }
+.color-carousel::before { content:"DISPLAY PALETTE"; position:absolute; top:-2px; left:0; right:0; color:rgba(255,235,235,.62); text-align:center; font-size:6px; font-weight:800; letter-spacing:.2em; pointer-events:none; }
+@media (max-width:700px) {
+  .color-carousel { padding-top:14px; }
+  .color-carousel::before { top:-1px; font-size:5.5px; }
 }

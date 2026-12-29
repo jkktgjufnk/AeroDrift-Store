@@ -220,14 +220,61 @@
     }));
   });
 
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    stage.addEventListener('pointermove', event => {
-      const bounds = stage.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - .5;
-      const y = (event.clientY - bounds.top) / bounds.height - .5;
-      productWrap.style.transform = `translate3d(${x * 8}px, ${y * 6}px, 0) rotateX(${-y * 1.8}deg) rotateY(${x * 2.2}deg)`;
+  const motionAllowed = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let touchOrigin = null;
+  let activePointerId = null;
+
+  function resetProductPose() {
+    productWrap.classList.remove('is-touching');
+    productWrap.style.transform = '';
+    touchOrigin = null;
+    activePointerId = null;
+  }
+
+  function poseProduct(dx, dy, strength = 1) {
+    const tiltY = Math.max(-18, Math.min(18, dx * 0.055)) * strength;
+    const tiltX = Math.max(-9, Math.min(9, -dy * 0.045)) * strength;
+    const moveX = Math.max(-10, Math.min(10, dx * 0.035)) * strength;
+    const moveY = Math.max(-8, Math.min(8, dy * 0.025)) * strength;
+    productWrap.style.transform =
+      `translate3d(${moveX}px, ${moveY}px, 0) perspective(900px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(${touchOrigin ? 1.025 : 1.015})`;
+  }
+
+  if (motionAllowed && finePointer) {
+    productWrap.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch' || touchOrigin) return;
+      const bounds = productWrap.getBoundingClientRect();
+      const dx = event.clientX - (bounds.left + bounds.width / 2);
+      const dy = event.clientY - (bounds.top + bounds.height / 2);
+      poseProduct(dx, dy, 0.72);
     });
-    stage.addEventListener('pointerleave', () => { productWrap.style.transform = ''; });
+    productWrap.addEventListener('pointerleave', resetProductPose);
+  }
+
+  if (motionAllowed) {
+    productWrap.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+      touchOrigin = { x: event.clientX, y: event.clientY };
+      activePointerId = event.pointerId;
+      productWrap.classList.add('is-touching');
+      poseProduct(0, 0, 0.35);
+    }, { passive: true });
+
+    productWrap.addEventListener('pointermove', event => {
+      if (!touchOrigin || event.pointerId !== activePointerId) return;
+      const dx = event.clientX - touchOrigin.x;
+      const dy = event.clientY - touchOrigin.y;
+      poseProduct(dx * 1.25, dy * 1.1, 1);
+    }, { passive: true });
+
+    const finishTouch = event => {
+      if (!touchOrigin || (event && event.pointerId !== activePointerId)) return;
+      resetProductPose();
+    };
+    productWrap.addEventListener('pointerup', finishTouch);
+    productWrap.addEventListener('pointercancel', finishTouch);
+    productWrap.addEventListener('lostpointercapture', finishTouch);
   }
 
   document.addEventListener('keydown', event => {

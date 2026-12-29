@@ -11,17 +11,16 @@
   const sizeModal = document.getElementById('sizeModal');
   const cartBackdrop = document.getElementById('cartBackdrop');
   const productWrap = document.getElementById('productWrap');
-  const sneakerImage = document.getElementById('sneaker');
   const shoeSize = document.getElementById('shoeSize');
 
   const variants = [
-    { name: 'Carbon / Lime', stage: '#46524b', dark: '#29372f', light: '#87977b', rgb: '70, 82, 75', tint: 'hue-rotate(92deg) saturate(1.5) contrast(1.02)', shoe: '#39483d', shoeLight: '#a0ad78', image: 'assets/shoe.webp' },
-    { name: 'Olive / Black', stage: '#797442', dark: '#494b2e', light: '#c0b76c', rgb: '121, 116, 66', tint: 'hue-rotate(65deg) saturate(1.25)', shoe: '#4e5232', shoeLight: '#a9a15c', image: 'assets/shoe.webp' },
-    { name: 'Stone / Graphite', stage: '#777678', dark: '#4a494d', light: '#aaa5a0', rgb: '119, 118, 120', tint: 'grayscale(.8) saturate(.2)', shoe: '#55545a', shoeLight: '#b7b3ae', image: 'assets/shoe.webp' },
-    { name: 'Chalk / Ember', stage: '#b84b38', dark: '#91382d', light: '#e28a6e', rgb: '184, 75, 56', tint: 'saturate(1.05)', shoe: '#91362c', shoeLight: '#dc7963', image: 'assets/shoe.webp' },
-    { name: 'Blush / Rose', stage: '#b7777c', dark: '#8d505a', light: '#e1a8a4', rgb: '183, 119, 124', tint: 'hue-rotate(-13deg) saturate(.7) brightness(1.06)', shoe: '#a65768', shoeLight: '#e2a2a2', image: 'assets/shoe.webp' },
-    { name: 'Lilac / Plum', stage: '#807184', dark: '#51475e', light: '#b8a4c1', rgb: '128, 113, 132', tint: 'hue-rotate(228deg) saturate(.9)', shoe: '#5e4e6c', shoeLight: '#a58eb0', image: 'assets/shoe.webp' },
-    { name: 'Sage / Moss', stage: '#777e68', dark: '#454e40', light: '#b5bd91', rgb: '119, 126, 104', tint: 'hue-rotate(75deg) saturate(.75)', shoe: '#566146', shoeLight: '#9ca77a', image: 'assets/shoe.webp' }
+    { name: 'Carbon / Lime', stage: '#46524b', dark: '#29372f', light: '#87977b', rgb: '70, 82, 75', shoe: '#39483d', shoeLight: '#a0ad78' },
+    { name: 'Olive / Black', stage: '#797442', dark: '#494b2e', light: '#c0b76c', rgb: '121, 116, 66', shoe: '#4e5232', shoeLight: '#a9a15c' },
+    { name: 'Stone / Graphite', stage: '#777678', dark: '#4a494d', light: '#aaa5a0', rgb: '119, 118, 120', shoe: '#55545a', shoeLight: '#b7b3ae' },
+    { name: 'Chalk / Ember', stage: '#b84b38', dark: '#91382d', light: '#e28a6e', rgb: '184, 75, 56', shoe: '#91362c', shoeLight: '#dc7963' },
+    { name: 'Blush / Rose', stage: '#b7777c', dark: '#8d505a', light: '#e1a8a4', rgb: '183, 119, 124', shoe: '#a65768', shoeLight: '#e2a2a2' },
+    { name: 'Lilac / Plum', stage: '#807184', dark: '#51475e', light: '#b8a4c1', rgb: '128, 113, 132', shoe: '#5e4e6c', shoeLight: '#a58eb0' },
+    { name: 'Sage / Moss', stage: '#777e68', dark: '#454e40', light: '#b5bd91', rgb: '119, 126, 104', shoe: '#566146', shoeLight: '#9ca77a' }
   ];
 
   const storageKey = 'aerodrift-store-state-v1';
@@ -71,27 +70,14 @@
     document.documentElement.style.setProperty('--stage-dark', variant.dark);
     document.documentElement.style.setProperty('--stage-light', variant.light);
     document.documentElement.style.setProperty('--stage-rgb', variant.rgb);
-    document.documentElement.style.setProperty('--shoe-tint', variant.tint);
     stage.style.setProperty('--shoe-accent', variant.shoe);
     stage.style.setProperty('--shoe-light', variant.shoeLight);
-    if (sneakerImage && sneakerImage.getAttribute('src') !== variant.image) {
-      sneakerImage.classList.add('changing');
-      const nextImage = new Image();
-      nextImage.onload = () => {
-        sneakerImage.src = variant.image;
-        sneakerImage.alt = `AeroDrift ${variant.name} running sneaker`;
-        requestAnimationFrame(() => sneakerImage.classList.remove('changing'));
-      };
-      nextImage.onerror = () => sneakerImage.classList.remove('changing');
-      nextImage.src = variant.image;
-    }
     swatches.forEach((button, i) => {
       const active = i === activeVariant;
       button.classList.toggle('selected', active);
       button.setAttribute('aria-pressed', String(active));
     });
-    if (notify) showToast(`${variant.name} selected`);
-    if (cartHasItem) document.getElementById('cartVariant').textContent = variant.name;
+    if (notify) showToast(`${variant.name} display palette selected`);
     persistState();
   }
 
@@ -154,7 +140,7 @@
     document.getElementById('cartSummary').classList.toggle('hidden', !cartHasItem);
     if (cartHasItem) {
       document.getElementById('quantity').textContent = String(quantity);
-      document.getElementById('cartVariant').textContent = variants[activeVariant].name;
+      document.getElementById('cartVariant').textContent = 'Chalk / Ember';
       document.getElementById('cartSize').textContent = selectedSize ? `Size ${selectedSize}` : 'Size not selected';
       document.getElementById('subtotal').textContent = `$${(140 * quantity).toFixed(2)}`;
     }

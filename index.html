@@ -3,163 +3,148 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#b84a36" />
-  <meta name="description" content="Meet AeroDrift Series 06 — a considered everyday runner with a breathable knit upper, plushfoam cushioning and a clean, modern profile." />
+  <meta name="theme-color" content="#100506" />
+  <meta name="description" content="AeroDrift Series 06 — an everyday runner designed for motion." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AeroDrift" />
-  <meta property="og:title" content="AeroDrift — The Everyday Runner" />
-  <meta property="og:description" content="Go further. Feel lighter. Discover AeroDrift Series 06." />
+  <meta property="og:title" content="AeroDrift — Move Without Limits" />
+  <meta property="og:description" content="Meet the AeroDrift Series 06." />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <title>AeroDrift — Move Without Limits</title>
   <link rel="preload" as="image" href="assets/shoe.webp" type="image/webp" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="showcase.css" />
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
   <main class="page-shell">
-    <div class="drop-strip">
-      <div class="drop-strip-left"><i class="drop-strip-dot"></i><span>THE EVERYDAY RUNNER / SERIES 06</span></div>
-      <div class="drop-strip-right">BUILT FOR MOTION <span>↗</span></div>
-    </div>
-    <div class="ambient ambient-one" aria-hidden="true"></div>
-    <div class="ambient ambient-two" aria-hidden="true"></div>
     <header class="topbar">
       <a class="brand" href="#home" aria-label="AeroDrift home">
         <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 11v18L20 38 4 29V11Z"/><path d="m10 22 7-8 4 6 8-5"/></svg></span>
-        <span class="brand-copy"><strong>AD<span>.</span></strong><small>MOVE LAB</small></span>
+        <span class="brand-copy"><strong>Aero<span>Drift</span></strong><small>MOVE WITHOUT LIMITS</small></span>
       </a>
-      <div class="member-status" aria-label="AeroDrift new release">
-        <span class="member-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 4.5v11L12 22l-8-4.5v-11Z"/><path d="m8 13 2.5 2.5L16 9"/></svg></span>
-        <span class="member-details"><small>NEW RELEASE</small><strong>SERIES 06</strong></span>
-        <span class="gold-pill">2026</span>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-active" href="#home">HOME</a>
+        <a href="#home">SHOP</a>
+        <a href="#details">ABOUT</a>
+        <a href="#footer">CONTACT</a>
+      </nav>
+      <div class="header-actions">
+        <button class="wishlist header-icon" id="wishlistBtn" aria-label="Add to wishlist" aria-pressed="false"><span class="heart">♡</span></button>
+        <button class="header-icon cart-trigger" type="button" data-open-cart aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><i aria-hidden="true"></i>
+        </button>
       </div>
-      <div class="top-category"><span class="category-kicker">COLLECTION / 04</span><strong>SNEAKERS</strong></div>
     </header>
-    <div class="before-after after-active" role="group" aria-label="Show design transformation">
-      <button id="beforeBtn" aria-pressed="false">BEFORE</button>
-      <button id="afterBtn" class="active" aria-pressed="true">AFTER</button>
-      <span class="toggle-thumb" aria-hidden="true"></span>
-    </div>
+
     <section class="stage" id="home" aria-label="AeroDrift product showcase">
-      <div class="stage-glow" aria-hidden="true"></div><div class="stage-grain" aria-hidden="true"></div>
+      <div class="stage-light stage-light-one" aria-hidden="true"></div>
+      <div class="stage-light stage-light-two" aria-hidden="true"></div>
+      <div class="stage-lines" aria-hidden="true"></div>
+      <div class="stage-topline">
+        <div class="member-status"><span class="member-icon">✦</span><span><small>THE NEW DROP</small><strong>SERIES 06</strong></span></div>
+        <div class="before-after after-active" role="group" aria-label="Show design transformation">
+          <button id="beforeBtn" aria-pressed="false">BEFORE</button>
+          <button id="afterBtn" class="active" aria-pressed="true">AFTER</button>
+          <span class="toggle-thumb" aria-hidden="true"></span>
+        </div>
+        <div class="stage-label"><small>COLLECTION / 04</small><strong>SNEAKERS</strong></div>
+      </div>
+
       <div class="hero-word" aria-hidden="true">AeroDrift</div>
-      <div class="product-orbit orbit-one" aria-hidden="true"></div><div class="product-orbit orbit-two" aria-hidden="true"></div>
-      <div class="hero-index" aria-hidden="true"><span>01</span><i></i><span>07</span></div>
+      <div class="hero-caption" aria-hidden="true">ENGINEERED FOR EVERYDAY MOTION</div>
+      <div class="product-orbit orbit-one" aria-hidden="true"></div>
+      <div class="product-orbit orbit-two" aria-hidden="true"></div>
+
       <div class="product-wrap" id="productWrap">
         <div class="product-shadow" aria-hidden="true"></div>
         <img class="sneaker" id="sneaker" src="assets/shoe.webp" width="720" height="518" alt="AeroDrift Chalk and Ember running sneaker, white knit upper with deep red overlays" decoding="async" fetchpriority="high" />
-        <span class="product-tag">NEW DROP <b>·</b> 2026</span>
+        <span class="product-tag">AERODRIFT <b>·</b> 06</span>
       </div>
+
       <aside class="features" aria-label="Product features">
         <div class="feature-heading"><span>BUILT TO MOVE</span><i></i></div>
-        <button class="feature-row active" data-feature="Aero Drift" data-detail="A featherlight everyday runner with a responsive, stable ride."><span class="hex"><b>06</b></span><span class="feature-text"><strong>Aero Drift</strong><small>LIGHTWEIGHT · STABLE</small></span></button>
-        <button class="feature-row" data-feature="Plushfoam sole" data-detail="A cushioned foam platform softens every landing without feeling heavy."><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12c3-5 11-5 14 0-3 5-11 5-14 0Z"/></svg></span><span class="feature-text"><strong>Plushfoam sole</strong><small>SOFT LANDING</small></span></button>
-        <button class="feature-row" data-feature="Breathable knit" data-detail="An airy engineered-knit upper helps keep your feet comfortable all day."><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 8v8l-8 5-8-5V8Z"/></svg></span><span class="feature-text"><strong>Breathable knit</strong><small>ENGINEERED MESH</small></span></button>
-        <button class="feature-row" data-feature="Recycled laces" data-detail="Soft, durable laces made with recycled fibres."><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 17 10-10M6 8l3-3 3 3-3 3ZM12 16l3-3 3 3-3 3Z"/></svg></span><span class="feature-text"><strong>Recycled laces</strong><small>LOWER IMPACT</small></span></button>
+        <button class="feature-row active" data-feature="Aero Drift" data-detail="A featherlight everyday runner with a responsive, stable ride.">
+          <span class="hex"><b>06</b></span><span class="feature-text"><strong>Aero Drift</strong><small>LIGHTWEIGHT · STABLE</small></span>
+        </button>
+        <button class="feature-row" data-feature="Plushfoam sole" data-detail="A cushioned foam platform softens every landing without feeling heavy.">
+          <span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12c3-5 11-5 14 0-3 5-11 5-14 0Z"/></svg></span><span class="feature-text"><strong>Plushfoam sole</strong><small>SOFT LANDING</small></span>
+        </button>
+        <button class="feature-row" data-feature="Breathable knit" data-detail="An airy engineered-knit upper helps keep your feet comfortable all day.">
+          <span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 8v8l-8 5-8-5V8Z"/></svg></span><span class="feature-text"><strong>Breathable knit</strong><small>ENGINEERED MESH</small></span>
+        </button>
+        <button class="feature-row" data-feature="Recycled laces" data-detail="Soft, durable laces made with recycled fibres.">
+          <span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 17 10-10M6 8l3-3 3 3-3 3ZM12 16l3-3 3 3-3 3Z"/></svg></span><span class="feature-text"><strong>Recycled laces</strong><small>LOWER IMPACT</small></span>
+        </button>
       </aside>
+
       <div class="color-carousel" aria-label="Choose a colour">
         <button class="carousel-arrow" id="prevColor" aria-label="Previous colour"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
         <div class="swatches" id="swatches">
-          <button class="swatch" data-index="0" data-name="Carbon / Lime" style="--swatch:#344039;--thumb-filter:hue-rotate(92deg) saturate(1.5) contrast(1.02)" aria-label="Carbon and lime"><span class="swatch-shoe" aria-hidden="true"></span></button>
-          <button class="swatch" data-index="1" data-name="Olive / Black" style="--swatch:#6f7040;--thumb-filter:hue-rotate(65deg) saturate(1.25)" aria-label="Olive and black"><span class="swatch-shoe" aria-hidden="true"></span></button>
-          <button class="swatch" data-index="2" data-name="Stone / Graphite" style="--swatch:#89817a;--thumb-filter:grayscale(.8) saturate(.2)" aria-label="Stone and graphite"><span class="swatch-shoe" aria-hidden="true"></span></button>
-          <button class="swatch selected" data-index="3" data-name="Chalk / Ember" style="--swatch:#b84b38;--thumb-filter:saturate(1.05)" aria-label="Chalk and ember" aria-pressed="true"><span class="swatch-shoe" aria-hidden="true"></span></button>
-          <button class="swatch" data-index="4" data-name="Blush / Rose" style="--swatch:#bd7f85;--thumb-filter:hue-rotate(-13deg) saturate(.7) brightness(1.06)" aria-label="Blush and rose"><span class="swatch-shoe" aria-hidden="true"></span></button>
-          <button class="swatch" data-index="5" data-name="Lilac / Plum" style="--swatch:#807083;--thumb-filter:hue-rotate(228deg) saturate(.9)" aria-label="Lilac and plum"><span class="swatch-shoe" aria-hidden="true"></span></button>
-          <button class="swatch" data-index="6" data-name="Sage / Moss" style="--swatch:#777a5e;--thumb-filter:hue-rotate(75deg) saturate(.75)" aria-label="Sage and moss"><span class="swatch-shoe" aria-hidden="true"></span></button>
+          <button class="swatch" data-index="0" data-name="Carbon / Lime" style="--swatch:#344039;--thumb-filter:hue-rotate(92deg) saturate(1.5) contrast(1.02)" aria-label="Carbon and lime"><span class="swatch-shoe"></span></button>
+          <button class="swatch" data-index="1" data-name="Olive / Black" style="--swatch:#6f7040;--thumb-filter:hue-rotate(65deg) saturate(1.25)" aria-label="Olive and black"><span class="swatch-shoe"></span></button>
+          <button class="swatch" data-index="2" data-name="Stone / Graphite" style="--swatch:#89817a;--thumb-filter:grayscale(.8) saturate(.2)" aria-label="Stone and graphite"><span class="swatch-shoe"></span></button>
+          <button class="swatch selected" data-index="3" data-name="Chalk / Ember" style="--swatch:#b84b38;--thumb-filter:saturate(1.05)" aria-label="Chalk and ember" aria-pressed="true"><span class="swatch-shoe"></span></button>
+          <button class="swatch" data-index="4" data-name="Blush / Rose" style="--swatch:#bd7f85;--thumb-filter:hue-rotate(-13deg) saturate(.7) brightness(1.06)" aria-label="Blush and rose"><span class="swatch-shoe"></span></button>
+          <button class="swatch" data-index="5" data-name="Lilac / Plum" style="--swatch:#807083;--thumb-filter:hue-rotate(228deg) saturate(.9)" aria-label="Lilac and plum"><span class="swatch-shoe"></span></button>
+          <button class="swatch" data-index="6" data-name="Sage / Moss" style="--swatch:#777a5e;--thumb-filter:hue-rotate(75deg) saturate(.75)" aria-label="Sage and moss"><span class="swatch-shoe"></span></button>
         </div>
         <button class="carousel-arrow" id="nextColor" aria-label="Next colour"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
+
       <div class="stage-bottom">
-        <div class="product-description"><span class="eyebrow">FIND YOUR EVERYDAY PACE</span><p id="description">Featherlight feel. Superior on a solid street run.<br />Built for long runs and everyday city miles.</p><button class="size-guide" id="openSizeGuide"><span class="size-icon">×</span> Size guide <span class="arrow-up-right">↗</span></button></div>
+        <div class="product-description">
+          <span class="eyebrow">FIND YOUR EVERYDAY PACE</span>
+          <p id="description">Featherlight feel. A confident, cushioned stride.<br class="desktop-break" /> Made for long runs and everyday city miles.</p>
+          <button class="size-guide" id="openSizeGuide"><span class="size-icon">＋</span> SIZE GUIDE <span class="arrow-up-right">↗</span></button>
+        </div>
         <div class="purchase-tools">
-          <div class="price-meter" title="Member reward progress"><span class="meter-icon"><svg viewBox="0 0 24 24"><path d="m12 2 2.8 6.1L21 11l-6.2 2.9L12 21l-2.8-7.1L3 11l6.2-2.9Z"/></svg></span><div class="meter-track"><span class="meter-fill"></span><b>$132 / $150</b></div><small>REWARD</small></div>
-          <div class="purchase-actions">
-            <span class="shipping"><svg viewBox="0 0 24 24"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg> Free shipping</span>
-            <button class="wishlist" id="wishlistBtn" aria-pressed="false"><span class="heart">♡</span><span>Wishlist</span></button>
-            <button class="add-to-bag" id="addToBag"><span class="bag-icon"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></span><span class="bag-label">Add to bag</span><strong>$140</strong></button>
-          </div>
+          <div class="product-price"><small>PRICE</small><strong>$140<span>.00</span></strong></div>
+          <button class="add-to-bag" id="addToBag"><span class="bag-icon"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></span><span class="bag-label">ADD TO BAG</span><span class="button-arrow">↗</span></button>
         </div>
       </div>
       <div class="detail-toast" id="detailToast" role="status" aria-live="polite"></div>
-    </section>
-    <section class="brand-chapter reveal" id="story" aria-labelledby="chapterTitle">
-      <div class="chapter-top"><span>THE FORM / 01</span><span>DESIGNED TO KEEP YOU MOVING</span></div>
-      <div class="chapter-grid">
-        <div class="chapter-copy">
-          <p class="chapter-kicker">AERO / DRIFT / SERIES 06</p>
-          <h2 id="chapterTitle">Go further.<br /><em>Feel lighter.</em></h2>
-          <p>A thoughtful everyday runner, shaped around the little details that make every step feel better. Clean lines, a breathable upper and a soft, cushioned ride — ready when you are.</p>
-          <a class="chapter-link" href="#home">EXPLORE THE AERODRIFT <span>↗</span></a>
-        </div>
-        <div class="chapter-art" aria-hidden="true">
-          <div class="chapter-ring"></div>
-          <div class="chapter-number">06</div>
-          <div class="chapter-word">AERO<span>DRIFT</span></div>
-          <div class="chapter-vertical">FORM FOLLOWS FEELING</div>
-        </div>
-      </div>
-      <div class="chapter-stats" aria-label="AeroDrift design details">
-        <div class="chapter-stat"><strong>01</strong><span>LIGHTWEIGHT FEEL</span></div>
-        <div class="chapter-stat"><strong>02</strong><span>PLUSHFOAM CUSHIONING</span></div>
-        <div class="chapter-stat"><strong>03</strong><span>BREATHABLE KNIT</span></div>
-        <div class="chapter-stat"><strong>04</strong><span>RECYCLED LACES</span></div>
-      </div>
+      <div class="stage-corner" aria-hidden="true">AD / 06 <span>—</span> 2026</div>
     </section>
 
-    <div class="motion-ribbon reveal" aria-label="AeroDrift design values">
-      <span class="ribbon-highlight">MOVE LIGHT</span><span>✳</span><span>STAY CURIOUS</span><span>✳</span>
-      <span class="ribbon-highlight">FIND YOUR FLOW</span><span>✳</span><span>MAKE EVERY STEP COUNT</span><span>✳</span>
-      <span class="ribbon-highlight">MOVE LIGHT</span>
-    </div>
-
-    <section class="tech-section reveal" id="details" aria-labelledby="techTitle">
-      <div class="tech-head">
-        <div><p class="tech-kicker">THE DETAILS MAKE THE DIFFERENCE</p><h2 id="techTitle">Made to move.<br />Made to matter.</h2></div>
-        <p>Purposeful details, considered together — for the miles that make up your everyday.</p>
-      </div>
-      <div class="tech-grid">
-        <article class="tech-card reveal reveal-delay-1" data-number="01">
-          <div class="tech-card-top"><span class="tech-index">DETAIL / 01</span><span class="tech-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3 4-6 6.8-6 10a6 6 0 0 0 12 0c0-3.2-3-6-6-10Z"/><path d="M9 15c.5 1.2 1.4 1.8 2.8 2"/></svg></span></div>
-          <h3>Breathable by design</h3><p>Engineered knit helps keep the upper feeling light and airy throughout the day.</p>
-        </article>
-        <article class="tech-card reveal reveal-delay-2" data-number="02">
-          <div class="tech-card-top"><span class="tech-index">DETAIL / 02</span><span class="tech-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15c3-7 13-7 16 0"/><path d="M6 18h12M8 11l-2-3m10 3 2-3M12 9V5"/></svg></span></div>
-          <h3>Soft from the ground up</h3><p>Plushfoam cushioning is designed to soften landings and keep your stride comfortable.</p>
-        </article>
-        <article class="tech-card reveal reveal-delay-3" data-number="03">
-          <div class="tech-card-top"><span class="tech-index">DETAIL / 03</span><span class="tech-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 17 10-10M6 8l3-3 3 3-3 3ZM12 16l3-3 3 3-3 3Z"/></svg></span></div>
-          <h3>Small details. Better choices.</h3><p>Finished with recycled laces — a considered detail in the AeroDrift design.</p>
-        </article>
-      </div>
+    <section class="detail-strip" id="details" aria-label="AeroDrift details">
+      <div><span>01</span><strong>LIGHTWEIGHT FEEL</strong></div>
+      <div><span>02</span><strong>PLUSHFOAM CUSHIONING</strong></div>
+      <div><span>03</span><strong>BREATHABLE KNIT</strong></div>
+      <div><span>04</span><strong>RECYCLED LACES</strong></div>
     </section>
 
-    <div class="colour-callout reveal">
-      <div class="colour-callout-copy"><span>SEVEN COLOURWAYS / ONE EVERYDAY ICON</span><strong>Find the colour that feels like you.</strong></div>
-      <a class="colour-callout-link" href="#home">EXPLORE THE COLOURWAYS <span>↗</span></a>
-    </div>
-
-    <div class="under-stage"><div class="edition-note"><span class="pulse-dot"></span> THE EVERYDAY RUNNER <span class="note-divider">/</span> SERIES 06</div><div class="site-credit"><span>DESIGNED FOR MOTION</span><span class="credit-line"></span><strong>AERODRIFT<span>®</span></strong></div></div>
-    <footer class="page-footer"><span>© 2026 AERODRIFT STUDIO. ALL RIGHTS RESERVED.</span><div><a href="#story">OUR STORY</a><a href="#details">DESIGN DETAILS</a><span>01 — 07</span></div></footer>
+    <footer class="page-footer" id="footer">
+      <span>© 2026 AERODRIFT. ALL RIGHTS RESERVED.</span>
+      <div><a href="#details">PRODUCT DETAILS</a><a href="#home">BACK TO TOP ↑</a></div>
+    </footer>
   </main>
+
   <div class="modal-backdrop" id="sizeModal" aria-hidden="true">
     <section class="modal size-modal" role="dialog" aria-modal="true" aria-labelledby="sizeTitle">
-      <button class="modal-close" data-close-modal aria-label="Close">×</button><span class="eyebrow">FIND YOUR FIT</span><h2 id="sizeTitle">Size guide<span>.</span></h2>
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <span class="eyebrow">FIND YOUR FIT</span><h2 id="sizeTitle">Size guide<span>.</span></h2>
       <p>Our AeroDrift fit is true to size. If you are between sizes, choose the larger one.</p>
       <div class="size-table-wrap"><table><thead><tr><th>US</th><th>EU</th><th>UK</th><th>CM</th></tr></thead><tbody><tr><td>7</td><td>40</td><td>6</td><td>25</td></tr><tr><td>8</td><td>41</td><td>7</td><td>26</td></tr><tr><td>9</td><td>42.5</td><td>8</td><td>27</td></tr><tr><td>10</td><td>44</td><td>9</td><td>28</td></tr><tr><td>11</td><td>45</td><td>10</td><td>29</td></tr><tr><td>12</td><td>46</td><td>11</td><td>30</td></tr></tbody></table></div>
-      <label class="size-select-label" for="shoeSize">SELECT YOUR SIZE</label><select id="shoeSize"><option value="">Choose a size</option><option>US 7 / EU 40</option><option>US 8 / EU 41</option><option>US 9 / EU 42.5</option><option>US 10 / EU 44</option><option>US 11 / EU 45</option><option>US 12 / EU 46</option></select><button class="modal-primary" id="saveSize">Save size</button>
+      <label class="size-select-label" for="shoeSize">SELECT YOUR SIZE</label>
+      <select id="shoeSize"><option value="">Choose a size</option><option>US 7 / EU 40</option><option>US 8 / EU 41</option><option>US 9 / EU 42.5</option><option>US 10 / EU 44</option><option>US 11 / EU 45</option><option>US 12 / EU 46</option></select>
+      <button class="modal-primary" id="saveSize">Save size</button>
     </section>
   </div>
+
   <div class="drawer-backdrop" id="cartBackdrop" aria-hidden="true">
     <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
       <div class="drawer-heading"><div><span class="eyebrow">YOUR SELECTION</span><h2 id="cartTitle">Your bag <span id="cartCount">(0)</span></h2></div><button class="modal-close" data-close-cart aria-label="Close bag">×</button></div>
       <div class="cart-empty" id="cartEmpty"><div class="empty-bag">♡</div><h3>Your bag is waiting.</h3><p>Good things happen when you get moving.</p></div>
-      <div class="cart-item hidden" id="cartItem"><div class="cart-thumb"><svg viewBox="0 0 180 110" aria-hidden="true"><path d="M12 70c8-20 31-36 53-43 26-8 50-2 66 18l33 24c4 8-4 16-20 21-31 9-87 6-119-3-10-3-16-9-13-17Z" fill="#f5f1eb" stroke="#c9c2ba" stroke-width="2"/><path d="M72 37c17-14 36-17 49-8l24 39-34 17-42-13Z" fill="var(--shoe-accent,#91362c)"/><path d="m52 53 53-15m-57 28 50-15" stroke="#973b32" stroke-width="5" stroke-linecap="round"/></svg></div><div class="cart-item-info"><strong>AeroDrift / 06</strong><span id="cartVariant">Chalk / Ember</span><span id="cartSize">Size not selected</span><b>$140.00</b><button id="removeItem">Remove</button></div><div class="quantity-control"><button id="minusQty" aria-label="Decrease quantity">−</button><span id="quantity">1</span><button id="plusQty" aria-label="Increase quantity">+</button></div></div>
+      <div class="cart-item hidden" id="cartItem">
+        <div class="cart-thumb"><img src="assets/shoe.webp" alt="" /></div>
+        <div class="cart-item-info"><strong>AeroDrift / 06</strong><span id="cartVariant">Chalk / Ember</span><span id="cartSize">Size not selected</span><b>$140.00</b><button id="removeItem">Remove</button></div>
+        <div class="quantity-control"><button id="minusQty" aria-label="Decrease quantity">−</button><span id="quantity">1</span><button id="plusQty" aria-label="Increase quantity">+</button></div>
+      </div>
       <div class="cart-summary hidden" id="cartSummary"><div><span>Subtotal</span><strong id="subtotal">$140.00</strong></div><small>Shipping calculated at checkout.</small><button class="modal-primary" id="checkoutBtn">Continue to checkout <span>↗</span></button><p class="checkout-note">Checkout is ready for payment-provider connection.</p></div>
     </aside>
   </div>
+
   <script src="script.js"></script>
   <script src="config.js"></script>
   <script src="checkout.js"></script>

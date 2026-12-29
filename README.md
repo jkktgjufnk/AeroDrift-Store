@@ -35,3 +35,17 @@ The order endpoint is prepared for Supabase. To activate order storage:
 The browser never receives the service-role key. Product price and available stock are checked in the database, not trusted from browser input. The sample product price and initial stock in the SQL are placeholders and must be changed to real values.
 
 **Payments are not enabled yet.** Add a payment provider and verify its webhook before treating orders as paid. Add rate limiting and bot protection before opening public order submissions.
+
+
+## Stage 4 — visual showcase
+
+The storefront now includes a branded launch strip, a full-width editorial chapter, animated design typography, feature-detail cards, subtle reveal motion, and reading progress. The layout adapts to mobile and respects reduced-motion preferences.
+
+## First-time GitHub Pages setup
+
+The connected GitHub integration can push source files but cannot create the repository's Pages site. One repository owner action is required:
+
+1. Open **Settings → Pages**.
+2. Under **Build and deployment**, choose **GitHub Actions** as the source.
+
+After that one-time setting, every push to `main` will deploy automatically through the included workflow.

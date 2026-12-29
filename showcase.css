@@ -252,3 +252,12 @@ body { overflow-x: hidden; background:
 @media (prefers-reduced-motion: reduce) {
   .js .reveal, .js .reveal.is-visible { opacity:1; transform:none; transition:none; }
 }
+
+.chapter-ring { transform: translate(var(--art-x,0px),var(--art-y,0px)) scaleY(.34) rotate(-25deg); transition: transform .25s ease-out; }
+.chapter-art::before { transform: translate(calc(var(--art-x,0px) * -.35),calc(var(--art-y,0px) * -.35)) scaleY(.43) rotate(-24deg); }
+.chapter-art::after { transform: translate(calc(var(--art-x,0px) * .25),calc(var(--art-y,0px) * .25)) scaleY(.43) rotate(32deg); }
+.chapter-link:focus-visible,.colour-callout-link:focus-visible { outline:2px solid #e58b70; outline-offset:5px; }
+.tech-card:focus-within { border-color:rgba(166,76,55,.42); }
+@media (hover:hover) and (pointer:fine) {
+  .chapter-art:hover .chapter-word { text-shadow:0 14px 48px rgba(255,156,114,.22); }
+}

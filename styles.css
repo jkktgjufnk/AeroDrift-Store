@@ -283,3 +283,43 @@ body.is-before .color-carousel { opacity:.45; }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
 }
+
+
+/* Product interaction polish */
+.product-wrap {
+  perspective: 1050px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.sneaker {
+  backface-visibility: hidden;
+  transform: translateZ(18px) rotate(-5deg);
+  transition: filter .28s ease, opacity .24s ease;
+}
+.product-wrap.is-touching .sneaker {
+  filter: drop-shadow(0 42px 28px rgba(0,0,0,.56)) drop-shadow(0 0 24px rgba(255,45,55,.2)) saturate(1.08) contrast(1.035);
+}
+.product-wrap:focus-visible {
+  outline: 1px solid rgba(255,255,255,.65);
+  outline-offset: 8px;
+  border-radius: 18px;
+}
+.swatch, .feature-row, .carousel-arrow, .add-to-bag, .header-icon {
+  -webkit-tap-highlight-color: transparent;
+}
+.swatch:active, .carousel-arrow:active, .add-to-bag:active { transform: scale(.96); }
+.feature-row:focus-visible { outline: 2px solid #fff; outline-offset: 5px; border-radius: 5px; }
+@media (max-width: 700px) {
+  .product-wrap { touch-action: pan-y; }
+  .sneaker { width: 116%; height: 116%; }
+  .color-carousel { gap: 8px; }
+  .swatches { gap: 6px; }
+  .swatch { width: 37px; height: 37px; }
+  .swatch.selected { width: 43px; height: 43px; }
+  .carousel-arrow { width: 23px; height: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-wrap, .sneaker, .swatch, .feature-row, .add-to-bag { transition: none !important; animation: none !important; }
+}

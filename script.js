@@ -257,6 +257,7 @@
       if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
       touchOrigin = { x: event.clientX, y: event.clientY };
       activePointerId = event.pointerId;
+      try { productWrap.setPointerCapture(event.pointerId); } catch (_) { /* Pointer capture is optional. */ }
       productWrap.classList.add('is-touching');
       poseProduct(0, 0, 0.35);
     }, { passive: true });

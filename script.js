@@ -222,32 +222,34 @@
 
   const motionAllowed = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  let touchOrigin = null;
+  let dragStart = null;
   let activePointerId = null;
+  let resetTimer = 0;
 
-  function resetProductPose() {
-    productWrap.classList.remove('is-touching');
-    productWrap.style.transform = '';
-    touchOrigin = null;
-    activePointerId = null;
+  function setProductPose(dx, dy, strength = 1, dragging = false) {
+    const tiltY = Math.max(-17, Math.min(17, dx * 0.052)) * strength;
+    const tiltX = Math.max(-9, Math.min(9, -dy * 0.042)) * strength;
+    const moveX = Math.max(-9, Math.min(9, dx * 0.025)) * strength;
+    const moveY = Math.max(-7, Math.min(7, dy * 0.02)) * strength;
+    productWrap.style.transform =
+      `translate3d(${moveX.toFixed(1)}px, ${moveY.toFixed(1)}px, 0) perspective(1050px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) scale(${dragging ? 1.025 : 1.012})`;
   }
 
-  function poseProduct(dx, dy, strength = 1) {
-    const tiltY = Math.max(-18, Math.min(18, dx * 0.055)) * strength;
-    const tiltX = Math.max(-9, Math.min(9, -dy * 0.045)) * strength;
-    const moveX = Math.max(-10, Math.min(10, dx * 0.035)) * strength;
-    const moveY = Math.max(-8, Math.min(8, dy * 0.025)) * strength;
-    productWrap.style.transform =
-      `translate3d(${moveX}px, ${moveY}px, 0) perspective(900px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(${touchOrigin ? 1.025 : 1.015})`;
+  function resetProductPose() {
+    window.clearTimeout(resetTimer);
+    dragStart = null;
+    activePointerId = null;
+    productWrap.classList.remove('is-touching');
+    productWrap.style.transform = '';
   }
 
   if (motionAllowed && finePointer) {
     productWrap.addEventListener('pointermove', event => {
-      if (event.pointerType === 'touch' || touchOrigin) return;
+      if (event.pointerType === 'touch' || dragStart) return;
       const bounds = productWrap.getBoundingClientRect();
       const dx = event.clientX - (bounds.left + bounds.width / 2);
       const dy = event.clientY - (bounds.top + bounds.height / 2);
-      poseProduct(dx, dy, 0.72);
+      setProductPose(dx, dy, 0.68, false);
     });
     productWrap.addEventListener('pointerleave', resetProductPose);
   }
@@ -255,27 +257,27 @@
   if (motionAllowed) {
     productWrap.addEventListener('pointerdown', event => {
       if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
-      touchOrigin = { x: event.clientX, y: event.clientY };
+      dragStart = { x: event.clientX, y: event.clientY };
       activePointerId = event.pointerId;
-      try { productWrap.setPointerCapture(event.pointerId); } catch (_) { /* Pointer capture is optional. */ }
       productWrap.classList.add('is-touching');
-      poseProduct(0, 0, 0.35);
+      try { productWrap.setPointerCapture(event.pointerId); } catch (_) { /* Pointer capture is optional. */ }
+      setProductPose(0, 0, 0.35, true);
     }, { passive: true });
 
     productWrap.addEventListener('pointermove', event => {
-      if (!touchOrigin || event.pointerId !== activePointerId) return;
-      const dx = event.clientX - touchOrigin.x;
-      const dy = event.clientY - touchOrigin.y;
-      poseProduct(dx * 1.25, dy * 1.1, 1);
+      if (!dragStart || event.pointerId !== activePointerId) return;
+      const dx = event.clientX - dragStart.x;
+      const dy = event.clientY - dragStart.y;
+      setProductPose(dx * 1.2, dy * 1.05, 1, true);
     }, { passive: true });
 
-    const finishTouch = event => {
-      if (!touchOrigin || (event && event.pointerId !== activePointerId)) return;
+    const finishDrag = event => {
+      if (!dragStart || (event && event.pointerId !== activePointerId)) return;
       resetProductPose();
     };
-    productWrap.addEventListener('pointerup', finishTouch);
-    productWrap.addEventListener('pointercancel', finishTouch);
-    productWrap.addEventListener('lostpointercapture', finishTouch);
+    productWrap.addEventListener('pointerup', finishDrag);
+    productWrap.addEventListener('pointercancel', finishDrag);
+    productWrap.addEventListener('lostpointercapture', finishDrag);
   }
 
   document.addEventListener('keydown', event => {
